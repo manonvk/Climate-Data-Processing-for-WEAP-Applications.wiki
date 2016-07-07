@@ -63,6 +63,7 @@ Precip <- subset(Precip, Precip$Anio <= year2) # Selects data frame for which th
 ## Section 2: Eliminate incorrect values in precipitation and temperature data
 
 :sunglasses:
+:neckbeard:
 
 You can also embed plots, for example:
 Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
