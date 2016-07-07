@@ -24,12 +24,31 @@ Purpose: correct temperature and precipitation data from local climate stations.
 
 !! IMPORTANT: Be sure to look at sample input files to maintain proper format. 
 
-## Including Code
+## User-Defined Variables
 
 You can include R code in the document as follows:
 
-```{r cars}
-summary(cars)
+```{r user defined variables}
+setwd("C:\\Users\\Manon\\Dropbox\\Shared Learning\\Tool_Process_Workflows\\R stuff\\ClimateDataCorrections\\Sample Input") ##USER-DEFINED: folder to open input (pre-processed) files
+dir_out <- "C:\\Users\\Manon\\Dropbox\\Shared Learning\\Tool_Process_Workflows\\R stuff\\ClimateDataCorrections\\Sample Output" ##USER-DEFINED: folder to save intermediate & final outputs
+
+Precip <- read.csv("Table_All_Precip.csv",stringsAsFactors=FALSE) # Reads in precipitation file (make sure the format is correct!!)
+Temp_Min <- read.csv("Table_All_Temp_Min.csv", stringsAsFactors=FALSE) # Reads in minimum temperature file (make sure the format is correct!!)
+Temp_Max <- read.csv("Table_All_Temp_Max.csv",stringsAsFactors=FALSE) # Reads in maximum temperature file (make sure format is correct!!)
+
+year1 <- 1970 ##USER-DEFINED first year
+year2 <- 2015 ##USER-DEFINED last year
+
+max_Tmin <- 35 ##USER-defined: threshold for reasonable max of Tmin
+max_Tmax <- 41 ##USER-defined: threshold for reasonable Tmax max
+min_Tmin <- -10.5##USER-defined: threshold for reasonable Tmin min
+min_Tmax <- 9 ##USER-defined: threshold for reasonable Tmax min
+max_Precip <- 146 ##USER-defined: threshold for reasonable precip max
+thresholdNA <- 50 #USER-defined: threshold of %NA values allowed to remain in station data (if %NA is greater than this, the script will remove station from analysis)
+
+NA_analysis <- "YES" #USER-defined: enter either "YES" or "NO", whether you want to run step 4
+
+dir_in <- getwd()
 ```
 
 ## Including Plots
