@@ -1,11 +1,3 @@
----
-title: "Correcting Precipitation and Temperature Data"
-output: github_document
----
-
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
-```
 
 ## Summary of Script
 
