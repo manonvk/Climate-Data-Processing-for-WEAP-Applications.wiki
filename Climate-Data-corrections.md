@@ -43,12 +43,26 @@ NA_analysis <- "YES" #USER-defined: enter either "YES" or "NO", whether you want
 dir_in <- getwd()
 ```
 
-## Including Plots
+## Section 1: Subsetting data to period of interest
 
 You can also embed plots, for example:
 
-```{r pressure, echo=FALSE}
-plot(pressure)
+```{r subset, echo=FALSE}
+
+Temp_Min <- subset(Temp_Min, Temp_Min$Anio >= year1) # Subsets data frame for which the year is greater than the previously defined start year
+Temp_Min <- subset(Temp_Min, Temp_Min$Anio <= year2) # Selects data frame for which the year is less than the previously defiend end year
+
+Temp_Max <- subset(Temp_Max, Temp_Max$Anio >= year1) # Subsets data frame for which the year is greater than the previously defined start year
+Temp_Max <- subset(Temp_Max, Temp_Max$Anio <= year2) # Selects data frame for which the year is less than the previously defiend end year
+
+Precip <- subset(Precip, Precip$Anio >= year1) # Subsets data frame for which the year is greater than the previously defined start year
+Precip <- subset(Precip, Precip$Anio <= year2) # Selects data frame for which the year is less than the previously defiend end year
+
 ```
 
+## Section 2: Eliminate incorrect values in precipitation and temperature data
+
+:sunglasses:
+
+You can also embed plots, for example:
 Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
